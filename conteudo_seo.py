@@ -39,6 +39,9 @@ FERRAMENTAS = {
             ("Há limite de tamanho?", "O limite é de 100 MB por envio, somando todos os arquivos."),
         ],
         "relacionadas": ["comprimir-pdf", "unir-pdf", "comprimir-imagem"],
+        "guias": [
+            ("/gestao-documentos", "Gestão de Documentos"),
+        ],
         "keywords": "converter imagem em pdf, jpg para pdf, png para pdf, foto para pdf, imagem para pdf online",
     },
     "unir-pdf": {
@@ -65,6 +68,11 @@ FERRAMENTAS = {
             ("Consigo unir PDFs protegidos por senha?", "Não. Remova a senha antes de enviar."),
         ],
         "relacionadas": ["organizar-pdf", "dividir-pdf", "comprimir-pdf", "imagem-pdf"],
+        "guias": [
+            ("/blog/juntar-pdf.html", "Como juntar várias Notas Fiscais em um PDF"),
+            ("/gestao-documentos", "Gestão de Documentos"),
+            ("/guia-fechamento-contabil", "Fechamento Contábil"),
+        ],
         "keywords": "unir pdf, juntar pdf, juntar pdfs online, combinar pdf, unir arquivos pdf",
     },
     "dividir-pdf": {
@@ -91,6 +99,9 @@ FERRAMENTAS = {
             ("O PDF original é alterado?", "Não. Você recebe arquivos novos e o original permanece como estava."),
         ],
         "relacionadas": ["organizar-pdf", "unir-pdf", "comprimir-pdf", "pdf-imagem"],
+        "guias": [
+            ("/gestao-documentos", "Gestão de Documentos"),
+        ],
         "keywords": "dividir pdf, separar pdf, separar páginas pdf, extrair páginas pdf, dividir pdf online",
     },
     "organizar-pdf": {
@@ -118,6 +129,9 @@ FERRAMENTAS = {
             ("Removi uma página por engano. E agora?", "Clique em Desfazer para voltar um passo ou em Restaurar original para recomeçar."),
         ],
         "relacionadas": ["unir-pdf", "dividir-pdf", "comprimir-pdf"],
+        "guias": [
+            ("/gestao-documentos", "Gestão de Documentos"),
+        ],
         "keywords": "organizar pdf, reordenar páginas pdf, remover páginas pdf, excluir página pdf, mover páginas pdf",
     },
     "comprimir-pdf": {
@@ -144,6 +158,10 @@ FERRAMENTAS = {
             ("Há marca d'água no arquivo final?", "Não."),
         ],
         "relacionadas": ["unir-pdf", "comprimir-imagem", "imagem-pdf"],
+        "guias": [
+            ("/blog/comprimir-pdf.html", "Como diminuir o tamanho de um PDF pesado"),
+            ("/gestao-documentos", "Gestão de Documentos"),
+        ],
         "keywords": "comprimir pdf, diminuir pdf, reduzir tamanho pdf, compactar pdf, comprimir pdf online grátis",
     },
     "pdf-imagem": {
@@ -196,6 +214,10 @@ FERRAMENTAS = {
             ("Meu XML fica salvo no site?", "Não. O arquivo é processado e descartado logo após a conversão."),
         ],
         "relacionadas": ["nfce-pdf", "xml-excel", "unir-pdf"],
+        "guias": [
+            ("/otimizacao-notas", "Otimização de Notas"),
+            ("/guia-fechamento-contabil", "Fechamento Contábil"),
+        ],
         "keywords": "xml para pdf, xml nfe para pdf, gerar danfe pelo xml, converter xml nota fiscal em pdf, danfe online",
     },
     "nfce-pdf": {
@@ -222,6 +244,9 @@ FERRAMENTAS = {
             ("Posso enviar o XML de qualquer estado?", "A NFC-e segue um padrão nacional, mas cada estado tem pequenas particularidades. Se o seu arquivo não converter, entre em contato informando o estado."),
         ],
         "relacionadas": ["xml-pdf", "xml-excel", "unir-pdf"],
+        "guias": [
+            ("/otimizacao-notas", "Otimização de Notas"),
+        ],
         "keywords": "xml nfce para pdf, cupom fiscal xml, imprimir nfc-e, nfc-e pdf",
     },
     "xml-excel": {
@@ -248,6 +273,11 @@ FERRAMENTAS = {
             ("Meu arquivo fiscal fica armazenado no site?", "Não. O processamento é feito em memória e descartado imediatamente após gerar a planilha."),
         ],
         "relacionadas": ["xml-pdf", "nfce-pdf", "unir-pdf"],
+        "guias": [
+            ("/blog/como-abrir-xml-nota-fiscal.html", "Como abrir um arquivo XML de nota fiscal"),
+            ("/guia-fechamento-contabil", "Fechamento Contábil"),
+            ("/otimizacao-notas", "Otimização de Notas"),
+        ],
         "keywords": "xml para excel, converter xml nfe para excel, xml nota fiscal para excel, converter xml em xlsx, xml para planilha online",
     },
     "comprimir-imagem": {
@@ -349,7 +379,7 @@ ARTIGOS = {
                 ["Navegador: arraste o arquivo para uma aba do Chrome, Edge ou Firefox para ver a estrutura organizada.", "Bloco de Notas: clique com o botão direito e escolha Abrir com. Serve para conferir valores, mas é difícil de ler.", "Conversão para PDF: gera o DANFE, com o layout de nota que as pessoas esperam ler."],
             ]),
             ("Quando converter para PDF ou para planilha", [
-                "Para ler, conferir e imprimir uma nota, converta o XML em DANFE (PDF). Se o arquivo for de NFC-e (cupom de varejo), use a ferramenta de cupom fiscal. A conversão para Excel funciona melhor com XML em formato de lista de registros, e não com a NF-e completa.",
+                "Para ler, conferir e imprimir uma nota, converta o XML em DANFE (PDF). Se o arquivo for de NFC-e (cupom de varejo), use a ferramenta de cupom fiscal. Para analisar itens, valores e impostos, use a ferramenta XML para Excel: cada item da NF-e ou da NFC-e vira uma linha da planilha.",
             ]),
             ("Cuidados ao receber XML por e-mail", [
                 "Confirme o remetente antes de abrir qualquer anexo e confira a chave de acesso da nota no portal da SEFAZ. Não renomeie nem edite o XML original: qualquer alteração invalida a assinatura digital.",
