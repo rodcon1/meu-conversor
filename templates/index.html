@@ -630,6 +630,19 @@
             </details>
             {% endfor %}
 
+            {% set artigos_relacionados = artigos.values()|selectattr('ferramenta', 'equalto', ferramenta_ativa)|list %}
+            {% if artigos_relacionados or pagina.get('guias') %}
+            <h2>Guias relacionados</h2>
+            <ul>
+                {% for slug, a in artigos.items() if a.ferramenta == ferramenta_ativa %}
+                <li><a href="/blog/{{ slug }}.html">{{ a.h1 }}</a></li>
+                {% endfor %}
+                {% for url, texto in pagina.get('guias', []) %}
+                <li><a href="{{ url }}">{{ texto }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
             <h2>Outras ferramentas</h2>
             <p class="links-relacionados">
                 {% for id in pagina.relacionadas %}
@@ -687,6 +700,13 @@
             {% for slug, a in artigos.items() %}
             <a href="/blog/{{ slug }}.html" style="color: #2b6cb0; font-weight: 600; text-decoration: none; padding: 8px 4px;">{{ a.h1 }} →</a>
             {% endfor %}
+        </div>
+
+        <h3 style="color: #333; margin: 24px 0 6px;">Soluções</h3>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <a href="/guia-fechamento-contabil" style="color: #2b6cb0; font-weight: 600; text-decoration: none; padding: 8px 4px;">Fechamento Contábil →</a>
+            <a href="/gestao-documentos" style="color: #2b6cb0; font-weight: 600; text-decoration: none; padding: 8px 4px;">Gestão de Documentos →</a>
+            <a href="/otimizacao-notas" style="color: #2b6cb0; font-weight: 600; text-decoration: none; padding: 8px 4px;">Otimização de Notas →</a>
         </div>
     </section>
 
