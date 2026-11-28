@@ -40,6 +40,7 @@ FERRAMENTAS = {
         ],
         "relacionadas": ["comprimir-pdf", "unir-pdf", "comprimir-imagem"],
         "guias": [
+            ("/blog/foto-para-pdf.html", "Como converter fotos de documentos em PDF pelo celular"),
             ("/gestao-documentos", "Gestão de Documentos"),
         ],
         "keywords": "converter imagem em pdf, jpg para pdf, png para pdf, foto para pdf, imagem para pdf online",

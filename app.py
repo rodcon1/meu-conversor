@@ -961,7 +961,7 @@ def sitemap():
     caminhos = ['/']
     caminhos += [p['rota'] for p in FERRAMENTAS.values()]
     caminhos += [f'/blog/{slug}.html' for slug in ARTIGOS]
-    caminhos += ['/blog/comprimir-pdf.html', '/blog/juntar-pdf.html',
+    caminhos += ['/blog/comprimir-pdf.html', '/blog/juntar-pdf.html', '/blog/foto-para-pdf.html',
                  '/guia-fechamento-contabil', '/otimizacao-notas',
                  '/gestao-documentos', '/contato']
     linhas = ''.join(f'    <url><loc>{BASE_URL}{c}</loc></url>\n' for c in caminhos)
@@ -985,6 +985,10 @@ def blog_comprimir_pdf():
 @app.route('/blog/juntar-pdf.html')
 def blog_juntar_pdf():
     return render_template('blog/juntar-pdf.html')
+
+@app.route('/blog/foto-para-pdf.html')
+def blog_foto_para_pdf():
+    return render_template('blog/foto-para-pdf.html')
 
 @app.route('/guia-fechamento-contabil')
 def guia_fechamento():
