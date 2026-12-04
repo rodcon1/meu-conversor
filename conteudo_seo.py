@@ -256,9 +256,9 @@ FERRAMENTAS = {
         "titulo": "XML de NF-e para Excel Online Grátis (XLSX) | Meu Conversor",
         "descricao": "Converta XML de Nota Fiscal (NF-e e NFC-e) ou listas XML em planilha Excel (XLSX) com produtos, NCM, CFOP, valores e impostos. Grátis e sem cadastro.",
         "h1": "XML para Excel online: converta NF-e e XML em planilha XLSX",
-        "lead": "Transforme o XML de Notas Fiscais Eletrônicas (NF-e e NFC-e) ou exportações em lista diretamente em uma planilha Excel (.xlsx) organizada. Cada produto da nota vira uma linha com código, descrição, NCM, CFOP, quantidades, valores e impostos.",
+        "lead": "Transforme o XML de Notas Fiscais Eletrônicas (NF-e e NFC-e) em uma planilha Excel (.xlsx). Você pode enviar vários XMLs de uma vez: todos os itens ficam na mesma planilha, e cada um vira uma linha com código, descrição, NCM, CFOP, quantidades, valores e impostos.",
         "passos": [
-            "Envie o arquivo XML da NF-e, NFC-e ou exportação de sistema.",
+            "Envie um ou vários arquivos XML da NF-e, NFC-e ou exportação de sistema (até 200 por vez).",
             "Clique em Converter para Excel.",
             "Baixe e abra a planilha .xlsx no Excel, LibreOffice ou Google Planilhas.",
         ],
@@ -267,11 +267,12 @@ FERRAMENTAS = {
             "Agilizar a conferência de estoque, compras e fechamento contábil sem digitação manual.",
             "Converter exportações de sistemas em XML para planilhas prontas para filtros e tabelas dinâmicas.",
         ],
-        "dicas": "Para arquivos de NF-e (modelo 55) e NFC-e (modelo 65), o conversor cria uma linha para cada item da nota e repete os dados do cabeçalho (número, data, emitente, destinatário e chave de acesso), permitindo filtrar e somar valores direto no Excel. Também funciona com XMLs genéricos em formato de lista de registros.",
+        "dicas": "Para arquivos de NF-e (modelo 55) e NFC-e (modelo 65), o conversor cria uma linha para cada item da nota e repete os dados do cabeçalho (número, data, emitente, destinatário e chave de acesso), permitindo filtrar e somar valores direto no Excel. Ao enviar vários arquivos, a primeira coluna indica de qual XML veio cada linha. Arquivos inválidos e notas repetidas (mesma chave de acesso) são ignorados e listados na aba Avisos. Também funciona com XMLs genéricos em formato de lista de registros.",
         "faq": [
+            ("Posso converter vários XMLs de uma vez?", "Sim, até 200 por conversão. Todos os itens vão para uma única planilha, com uma coluna que mostra o arquivo de origem. Se algum arquivo não puder ser lido, ele aparece na aba Avisos."),
             ("Funciona com o XML da nota fiscal (NF-e e NFC-e)?", "Sim. O conversor lê a estrutura oficial da SEFAZ e extrai todos os produtos, quantidades, valores unitários, totais e impostos em colunas organizadas."),
             ("Qual formato de planilha é gerado?", "XLSX, compatível com Microsoft Excel, LibreOffice Calc e Google Planilhas."),
-            ("Meu arquivo fiscal fica armazenado no site?", "Não. O processamento é feito em memória e descartado imediatamente após gerar a planilha."),
+            ("Meu arquivo fiscal fica armazenado no site?", "Não. Os arquivos são processados e descartados logo após gerar a planilha."),
         ],
         "relacionadas": ["xml-pdf", "nfce-pdf", "unir-pdf"],
         "guias": [
@@ -389,6 +390,31 @@ ARTIGOS = {
         "faq": [
             ("Preciso instalar algum programa para abrir XML?", "Não. O navegador abre o arquivo, e a conversão para PDF é feita online."),
             ("Editar o XML invalida a nota?", "Sim. Alterações quebram a assinatura digital do documento."),
+        ],
+    },
+    "converter-varios-xml-nfe-excel": {
+        "titulo": "Como converter vários XMLs de NF-e em uma planilha Excel | Meu Conversor",
+        "descricao": "Passo a passo para juntar o XML de várias notas fiscais em uma única planilha Excel, com uma linha por item.",
+        "h1": "Como converter vários XMLs de NF-e em uma única planilha Excel",
+        "resumo": "Transforme dezenas de XMLs de notas fiscais em uma planilha para conferir itens, valores e impostos.",
+        "ferramenta": "xml-excel",
+        "secoes": [
+            ("Quando faz sentido juntar os XMLs", [
+                "No fechamento do mês, é comum receber dezenas de notas de entrada em XML. Abrir uma por uma para conferir itens, NCM, CFOP e impostos toma tempo e favorece erros de digitação. Uma única planilha permite filtrar, somar e comparar tudo de uma vez.",
+            ]),
+            ("Como converter vários XMLs em uma planilha", [
+                ["Reúna os XMLs em uma pasta e, se puder, confira se todos são de notas autorizadas.", "Acesse a ferramenta XML para Excel do Meu Conversor.", "Selecione todos os arquivos de uma vez (até 200) e clique em Converter para Excel.", "Baixe a planilha: cada item de cada nota é uma linha, e a primeira coluna mostra de qual arquivo ele veio."],
+            ]),
+            ("O que fazer com a planilha", [
+                "Use filtros e tabelas dinâmicas para totalizar valores por emitente, NCM, CFOP ou período. Confira os totais com o sistema da empresa antes de usá-los em qualquer apuração, porque a planilha é uma extração dos dados do XML e não substitui a escrituração.",
+            ]),
+            ("Arquivos com problema e notas repetidas", [
+                "Se um arquivo não for um XML válido, ele é ignorado e listado na aba Avisos da planilha. Se a mesma nota for enviada duas vezes (mesma chave de acesso), só a primeira entra, para o total não ficar duplicado.",
+            ]),
+        ],
+        "faq": [
+            ("Há limite de arquivos?", "Sim: 200 XMLs por conversão e 100 MB no total."),
+            ("A planilha substitui a escrituração fiscal?", "Não. Ela facilita a conferência, mas o documento fiscal continua sendo o XML. Em caso de dúvida, consulte seu contador."),
         ],
     },
     "xml-nfce-para-pdf": {

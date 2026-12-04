@@ -92,6 +92,8 @@ BASE_URL = os.environ.get('BASE_URL', 'https://meuconversorpdf.com.br').rstrip('
 BASE_HOST = urlsplit(BASE_URL).netloc
 # E-mail exibido na página /contato (defina CONTATO_EMAIL no servidor).
 CONTATO_EMAIL = os.environ.get('CONTATO_EMAIL', '').strip()
+# ID de editor do AdSense (o mesmo do código "ca-pub-..." das páginas, sem o "ca-").
+ADSENSE_PUB_ID = 'pub-8199074978131204'
 
 
 # ---------------------------------------------------------
@@ -559,54 +561,95 @@ def _extrair_linhas_nfe(root):
     return linhas if linhas else [cabecalho]
 
 
+MAX_XMLS_LOTE = 200  # limite de arquivos por conversão
+
+
+def _xml_para_tabela(xml_bytes):
+    """Lê um XML e devolve (DataFrame, tipo), com tipo 'nfe' ou 'generico'."""
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        root = ET.fromstring(xml_bytes.decode('cp1252').encode('utf-8'))
+
+    # Remove namespaces (ex: {http://www.portalfiscal.inf.br/nfe}) para leitura direta
+    for elem in root.iter():
+        if isinstance(elem.tag, str) and '}' in elem.tag:
+            elem.tag = elem.tag.split('}', 1)[1]
+
+    linhas_nfe = _extrair_linhas_nfe(root)
+    if linhas_nfe is not None:
+        return pd.DataFrame(linhas_nfe), 'nfe'
+
+    dados = []
+    for elem in root:
+        row = {}
+        for child in elem:
+            row[child.tag] = child.text
+        if row:
+            dados.append(row)
+    df = pd.DataFrame(dados) if dados else pd.read_xml(io.BytesIO(xml_bytes))
+    return df, 'generico'
+
+
 @app.route('/xml-para-excel', methods=['POST'])
 @app.route('/converter-xml-xlsx', methods=['POST'])
 def converter_xml_xlsx():
-    file = request.files.get('file')
-    if not file or file.filename == '':
+    arquivos = request.files.getlist('files') or request.files.getlist('file')
+    arquivos = [f for f in arquivos if f and f.filename]
+    if not arquivos:
         return _erro('Nenhum arquivo XML selecionado.', 400)
+    if len(arquivos) > MAX_XMLS_LOTE:
+        return _erro(f'Foram enviados {len(arquivos)} arquivos. O limite é de {MAX_XMLS_LOTE} por conversão.', 400)
 
-    if not arquivo_permitido(file.filename, {'xml'}):
-        return _erro('Por favor, envie um arquivo .xml válido.', 400)
-
+    lote = len(arquivos) > 1
+    tabelas, tipos, avisos, chaves = [], set(), [], set()
     try:
-        xml_bytes = file.read()
-        try:
-            root = ET.fromstring(xml_bytes)
-        except ET.ParseError:
-            root = ET.fromstring(xml_bytes.decode('cp1252').encode('utf-8'))
+        for arq in arquivos:
+            if not arquivo_permitido(arq.filename, {'xml'}):
+                avisos.append((arq.filename, 'Ignorado: não é um arquivo .xml.'))
+                continue
+            try:
+                df, tipo = _xml_para_tabela(arq.read())
+            except Exception as e:
+                log.warning("XML inválido no lote (%s): %s", arq.filename, e)
+                avisos.append((arq.filename, 'Ignorado: não foi possível ler este XML.'))
+                continue
 
-        # Remove namespaces (ex: {http://www.portalfiscal.inf.br/nfe}) para leitura direta
-        for elem in root.iter():
-            if isinstance(elem.tag, str) and '}' in elem.tag:
-                elem.tag = elem.tag.split('}', 1)[1]
+            if 'Chave_Acesso' in df.columns and len(df):
+                chave = str(df['Chave_Acesso'].iloc[0] or '')
+                if chave and chave in chaves:
+                    avisos.append((arq.filename, 'Ignorado: nota repetida (mesma chave de acesso).'))
+                    continue
+                if chave:
+                    chaves.add(chave)
 
-        linhas_nfe = _extrair_linhas_nfe(root)
-        if linhas_nfe is not None:
-            df = pd.DataFrame(linhas_nfe)
-            nome_aba = 'Itens_NFe'
-        else:
-            dados = []
-            for elem in root:
-                row = {}
-                for child in elem:
-                    row[child.tag] = child.text
-                if row:
-                    dados.append(row)
-            df = pd.DataFrame(dados) if dados else pd.read_xml(io.BytesIO(xml_bytes))
-            nome_aba = 'Dados_XML'
+            if lote:
+                df.insert(0, 'Arquivo', arq.filename)
+            tabelas.append(df)
+            tipos.add(tipo)
+
+        if not tabelas:
+            detalhe = avisos[0][1] if avisos else ''
+            return _erro(f'Nenhum XML válido foi encontrado. {detalhe}'.strip(), 400)
+
+        df = pd.concat(tabelas, ignore_index=True) if lote else tabelas[0]
+        nome_aba = 'Itens_NFe' if 'nfe' in tipos else 'Dados_XML'
 
         saida = io.BytesIO()
         with pd.ExcelWriter(saida, engine='openpyxl') as writer:
-            df.to_excel(writer, index=False, sheet_name=nome_aba)
-            ws = writer.sheets[nome_aba]
-            for col in ws.columns:
-                maior = max((len(str(celula.value or '')) for celula in col), default=10)
-                ws.column_dimensions[col[0].column_letter].width = min(maior + 4, 45)
+            abas = [(nome_aba, df)]
+            if avisos:
+                abas.append(('Avisos', pd.DataFrame(avisos, columns=['Arquivo', 'Situacao'])))
+            for nome, tabela in abas:
+                tabela.to_excel(writer, index=False, sheet_name=nome)
+                ws = writer.sheets[nome]
+                for col in ws.columns:
+                    maior = max((len(str(celula.value or '')) for celula in col), default=10)
+                    ws.column_dimensions[col[0].column_letter].width = min(maior + 4, 45)
 
         saida.seek(0)
-        return send_file(saida, mimetype=MIME_XLSX, as_attachment=True,
-                         download_name=f"{_nome_base(file.filename)}.xlsx")
+        nome_saida = f"{_nome_base(arquivos[0].filename)}.xlsx" if not lote else f"xmls_unidos_{len(tabelas)}_arquivos.xlsx"
+        return send_file(saida, mimetype=MIME_XLSX, as_attachment=True, download_name=nome_saida)
     except Exception as e:
         log.exception("Erro ao converter XML para Excel")
         return _erro(f'Erro no processamento do XML: {e}', 500)
@@ -969,6 +1012,11 @@ def sitemap():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
            f'{linhas}</urlset>')
     return xml, 200, {'Content-Type': 'application/xml; charset=utf-8'}
+
+@app.route('/ads.txt')
+def ads_txt():
+    txt = f"google.com, {ADSENSE_PUB_ID}, DIRECT, f08c47fec0942fa0\n"
+    return txt, 200, {'Content-Type': 'text/plain; charset=utf-8'}
 
 @app.route('/robots.txt')
 def robots():
