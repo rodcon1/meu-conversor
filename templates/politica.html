@@ -1,39 +1,44 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidade - Meu Conversor</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f2f5; color: #333; display: flex; flex-direction: column; align-items: center; padding: 40px 20px; }
-        .container { background-color: #ffffff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); max-width: 800px; width: 100%; line-height: 1.6; }
-        h1 { color: #1a202c; margin-bottom: 20px; }
-        h2 { color: #2d3748; margin: 20px 0 10px; font-size: 1.2rem; }
-        p, li { color: #4a5568; margin-bottom: 10px; }
-        ul { margin-left: 20px; margin-bottom: 15px; }
-        .btn-voltar { display: inline-block; margin-top: 25px; padding: 10px 20px; background-color: #3182ce; color: white; text-decoration: none; border-radius: 6px; font-weight: 600; }
-        .btn-voltar:hover { background-color: #2b6cb0; }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Política de Privacidade</h1>
-        <p>A sua privacidade é importante para nós. Esta política explica como coletamos, usamos e protegemos suas informações no Meu Conversor.</p>
-        
-        <h2>1. Processamento de Arquivos</h2>
-        <p>Nossos serviços de conversão operam de forma segura. <strong>Não armazenamos, não visualizamos e não compartilhamos</strong> os arquivos enviados. Todo o processamento ocorre na memória temporária do servidor, e os arquivos são descartados imediatamente após o download.</p>
+{% extends "_layout_simples.html" %}
 
-        <h2>2. Coleta de Dados e Cookies</h2>
-        <p>Utilizamos cookies e tecnologias semelhantes para melhorar a experiência do usuário, analisar o tráfego do site e personalizar anúncios. Fornecedores terceiros, incluindo o Google, utilizam cookies para apresentar anúncios com base nas visitas anteriores do usuário ao nosso website.</p>
-        
-        <h2>3. Google Analytics e AdSense</h2>
-        <ul>
-            <li>Utilizamos o Google Analytics para entender como os visitantes interagem com o site.</li>
-            <li>Os usuários podem desativar a publicidade personalizada visitando as <a href="https://myadcenter.google.com/" target="_blank">Configurações de anúncios do Google</a>.</li>
-        </ul>
+{% block titulo %}Política de Privacidade - Meu Conversor{% endblock %}
+{% block descricao %}Como o Meu Conversor trata arquivos enviados, cookies, estatísticas de acesso e publicidade.{% endblock %}
+{% block canonical %}{{ base_url }}/politica{% endblock %}
 
-        <a href="/" class="btn-voltar">← Voltar para o Início</a>
-    </div>
-</body>
-</html>
+{% block conteudo %}
+<h1>Política de Privacidade</h1>
+<p class="resumo">Última atualização: 28 de novembro de 2026.</p>
+<p>Esta política explica quais informações são tratadas quando você usa o Meu Conversor.</p>
+
+<h2>1. Arquivos enviados</h2>
+<p>Os arquivos são enviados ao servidor apenas para realizar a ferramenta escolhida. Durante o processamento, podem ser mantidos na memória ou gravados temporariamente no servidor, e são descartados em seguida. Não vendemos nem usamos o conteúdo dos arquivos para publicidade.</p>
+<p>Seus arquivos podem conter dados pessoais ou fiscais. Envie apenas documentos que você tem autorização para usar.</p>
+
+<h2>2. Registros técnicos</h2>
+<p>O servidor e o provedor de hospedagem (Render) podem registrar dados técnicos, como endereço IP, data e hora do acesso, página solicitada e mensagens de erro, para manter o funcionamento e a segurança do site.</p>
+
+<h2>3. Estatísticas de acesso (Google Analytics)</h2>
+<p>Usamos o Google Analytics, que utiliza cookies para medir as visitas e o uso do site. Registramos qual ferramenta foi usada e se a operação foi concluída ou teve erro. Essa medição não inclui o arquivo enviado nem o nome dele.</p>
+
+<h2>4. Publicidade (Google AdSense)</h2>
+<p>O site contém o código do Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Os cookies de publicidade permitem que o Google e seus parceiros mostrem anúncios com base nessas visitas.</p>
+<p>Você pode desativar a publicidade personalizada nas <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Configurações de anúncios do Google</a> ou, para outros fornecedores, em <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. Saiba também <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">como o Google usa dados de sites parceiros</a>.</p>
+
+<h2>5. Cookies no navegador</h2>
+<p>Você pode apagar ou bloquear cookies nas configurações do seu navegador.</p>
+
+<h2>6. Serviços de terceiros e transferência de dados</h2>
+<p>Os serviços de hospedagem, estatísticas e publicidade são fornecidos por outras empresas, que podem tratar dados em servidores fora do Brasil, conforme as próprias políticas.</p>
+
+<h2>7. Seus direitos (LGPD)</h2>
+<p>A Lei Geral de Proteção de Dados permite que você peça, entre outros pontos, a confirmação e o acesso aos seus dados, a correção, a exclusão quando cabível e informações sobre o compartilhamento.</p>
+
+<h2>8. Contato</h2>
+{% if contato_email %}
+<p>Para dúvidas ou pedidos sobre privacidade, escreva para <a href="mailto:{{ contato_email }}">{{ contato_email }}</a>.</p>
+{% else %}
+<p>Para dúvidas ou pedidos sobre privacidade, consulte a página de <a href="/contato">Contato</a>.</p>
+{% endif %}
+
+<h2>9. Alterações</h2>
+<p>Esta política pode ser atualizada. A data no início indica a versão em vigor.</p>
+{% endblock %}

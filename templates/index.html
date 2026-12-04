@@ -494,13 +494,13 @@
         <div class="card" id="xml-excel">
             <div>
                 <h2>📊 XML para Excel</h2>
-                <p>Transforme notas e arquivos de dados XML em tabelas organizadas em XLSX.</p>
+                <p>Transforme um ou vários XMLs de notas fiscais em uma única planilha XLSX, com uma linha por item.</p>
             </div>
             <form action="/xml-para-excel" method="POST" enctype="multipart/form-data">
                 <label class="dropzone">
                     <span class="dropzone-icon">📊</span>
-                    <span class="file-label">Arraste seu arquivo XML aqui ou clique para selecionar</span>
-                    <input type="file" name="file" accept=".xml" required>
+                    <span class="file-label">Arraste seus XMLs aqui ou clique para selecionar (vários de uma vez)</span>
+                    <input type="file" name="files" accept=".xml" multiple required>
                 </label>
                 <button type="submit" class="btn">Converter para Excel</button>
             </form>
@@ -843,6 +843,12 @@
         // Tempo máximo de espera pelo servidor (ms). Evita a barra de carregamento infinita.
         const TEMPO_LIMITE_MS = 120000;
 
+        // Medição no Google Analytics: envia só o nome da ferramenta, nunca o arquivo ou o nome dele.
+        function medir(evento, form) {
+            const card = form.closest('.card');
+            if (card && typeof gtag === 'function') gtag('event', evento, { ferramenta: card.id });
+        }
+
         document.querySelectorAll('form').forEach(form => {
             if (!form.action) return;
 
@@ -889,6 +895,7 @@
                     document.body.appendChild(a);
                     a.click();
                     a.remove();
+                    medir('conversao_concluida', form);
                     window.URL.revokeObjectURL(downloadUrl);
 
                     // "Organizar PDF" mantém o arquivo para o usuário poder ajustar e baixar de novo
@@ -902,6 +909,7 @@
                     }
 
                 } catch (error) {
+                    medir('conversao_erro', form);
                     if (error.name === 'AbortError') {
                         alert('O servidor demorou demais para responder. Tente novamente em instantes ou com um arquivo menor.');
                     } else {
