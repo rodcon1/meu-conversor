@@ -382,7 +382,7 @@ ARTIGOS = {
                 ["Navegador: clique com o botão direito no arquivo, escolha Abrir com e selecione o Chrome, o Edge ou o Firefox. Também dá para arrastar o arquivo para uma aba aberta. O navegador mostra a estrutura organizada em níveis.", "Bloco de Notas: clique com o botão direito, escolha Abrir com e depois Bloco de Notas. Serve para conferir valores, mas é difícil de ler.", "Conversão para PDF: gera o DANFE, com o layout de nota. É a forma mais fácil de ler e imprimir."],
             ]),
             ("Como abrir o XML no Excel", [
-                "Há duas formas. Na primeira, você usa o próprio Excel: na guia Dados, escolha a opção de obter dados de um arquivo XML (o nome do menu varia conforme a versão do programa). Na segunda, você usa a ferramenta XML para Excel do Meu Conversor, que cria uma planilha com uma linha por item da nota e já traz número, data, emitente, NCM, CFOP, valores e impostos.",
+                "Há duas formas. Na primeira, você usa o próprio Excel: nas versões mais recentes (2016, 2019 e Microsoft 365), vá em Dados, Obter Dados, Do Arquivo, Do XML e escolha o arquivo. Como o XML de nota fiscal tem vários níveis, o Excel abre o Editor do Power Query, e pode ser preciso expandir as tabelas para chegar aos itens, o que dá trabalho. Em versões mais antigas, o nome do menu muda. Na segunda, você usa a ferramenta XML para Excel do Meu Conversor, que cria uma planilha com uma linha por item da nota e já traz número, data, emitente, NCM, CFOP, valores e impostos.",
                 "Você também pode enviar vários XMLs de uma vez e receber tudo em uma única planilha.",
             ]),
             ("Como abrir o XML no celular", [
