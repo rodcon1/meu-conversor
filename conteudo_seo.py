@@ -368,27 +368,42 @@ ARTIGOS = {
         ],
     },
     "como-abrir-xml-nota-fiscal": {
-        "titulo": "Como abrir um arquivo XML de nota fiscal | Meu Conversor",
-        "descricao": "Veja como abrir e ler um XML de nota fiscal sem programas especiais, e quando converter para PDF ou planilha.",
+        "titulo": "Como abrir arquivo XML de nota fiscal (NF-e) no PC e no celular | Meu Conversor",
+        "descricao": "Passo a passo para abrir e ler o XML de uma nota fiscal no computador, no Excel e no celular, e como encontrar valor, data e itens dentro dele.",
         "h1": "Como abrir um arquivo XML de nota fiscal",
-        "resumo": "Três formas de abrir o XML e quando converter para PDF.",
+        "resumo": "Formas de abrir o XML no computador, no Excel e no celular, e como encontrar os dados principais da nota.",
         "ferramenta": "xml-pdf",
         "secoes": [
-            ("Por que o XML parece ilegível", [
-                "O XML é um formato feito para sistemas trocarem dados. Aberto em um editor de texto, ele aparece como uma sequência de campos entre sinais de menor e maior, sem layout de nota.",
+            ("O que é o arquivo XML da nota fiscal", [
+                "O XML é o documento fiscal eletrônico em si. Ele guarda todos os dados da nota (emitente, destinatário, itens, valores e impostos) em um formato feito para sistemas trocarem informações. Por isso, aberto em um editor de texto, aparece como uma sequência de campos entre sinais de menor e maior, sem o layout de nota que as pessoas esperam ler.",
+                "O nome do arquivo costuma conter a chave de acesso, um número de 44 dígitos, e termina em .xml.",
             ]),
-            ("Formas de abrir o XML", [
-                ["Navegador: arraste o arquivo para uma aba do Chrome, Edge ou Firefox para ver a estrutura organizada.", "Bloco de Notas: clique com o botão direito e escolha Abrir com. Serve para conferir valores, mas é difícil de ler.", "Conversão para PDF: gera o DANFE, com o layout de nota que as pessoas esperam ler."],
+            ("Como abrir o XML no computador", [
+                ["Navegador: clique com o botão direito no arquivo, escolha Abrir com e selecione o Chrome, o Edge ou o Firefox. Também dá para arrastar o arquivo para uma aba aberta. O navegador mostra a estrutura organizada em níveis.", "Bloco de Notas: clique com o botão direito, escolha Abrir com e depois Bloco de Notas. Serve para conferir valores, mas é difícil de ler.", "Conversão para PDF: gera o DANFE, com o layout de nota. É a forma mais fácil de ler e imprimir."],
+            ]),
+            ("Como abrir o XML no Excel", [
+                "Há duas formas. Na primeira, você usa o próprio Excel: na guia Dados, escolha a opção de obter dados de um arquivo XML (o nome do menu varia conforme a versão do programa). Na segunda, você usa a ferramenta XML para Excel do Meu Conversor, que cria uma planilha com uma linha por item da nota e já traz número, data, emitente, NCM, CFOP, valores e impostos.",
+                "Você também pode enviar vários XMLs de uma vez e receber tudo em uma única planilha.",
+            ]),
+            ("Como abrir o XML no celular", [
+                "Muitos celulares não têm um aplicativo padrão para abrir XML, e o arquivo pode aparecer como texto ilegível ou nem abrir. O jeito mais prático é converter o XML em PDF pelo navegador do celular: abra a ferramenta XML para PDF, envie o arquivo recebido e baixe o DANFE.",
+            ]),
+            ("Onde encontrar os dados dentro do XML", [
+                "Se você abriu o arquivo em um navegador ou no Bloco de Notas, procure estes campos:",
+                ["nNF: número da nota.", "dhEmi: data e hora de emissão.", "xNome: nome do emitente (dentro de emit) ou do destinatário (dentro de dest).", "vNF: valor total da nota.", "chNFe: chave de acesso, de 44 dígitos.", "xProd, qCom e vProd: descrição, quantidade e valor de cada produto."],
             ]),
             ("Quando converter para PDF ou para planilha", [
                 "Para ler, conferir e imprimir uma nota, converta o XML em DANFE (PDF). Se o arquivo for de NFC-e (cupom de varejo), use a ferramenta de cupom fiscal. Para analisar itens, valores e impostos, use a ferramenta XML para Excel: cada item da NF-e ou da NFC-e vira uma linha da planilha.",
             ]),
             ("Cuidados ao receber XML por e-mail", [
-                "Confirme o remetente antes de abrir qualquer anexo e confira a chave de acesso da nota no portal da SEFAZ. Não renomeie nem edite o XML original: qualquer alteração invalida a assinatura digital.",
+                "Confirme o remetente antes de abrir qualquer anexo e confira a chave de acesso da nota no portal da SEFAZ. Não renomeie nem edite o XML original: qualquer alteração invalida a assinatura digital. Guarde sempre o XML original, e não apenas o PDF.",
             ]),
         ],
         "faq": [
-            ("Preciso instalar algum programa para abrir XML?", "Não. O navegador abre o arquivo, e a conversão para PDF é feita online."),
+            ("Preciso instalar algum programa para abrir XML?", "Não. O navegador abre o arquivo, e a conversão para PDF ou Excel é feita online."),
+            ("Qual programa abre o XML de nota fiscal?", "Navegador, Bloco de Notas e Excel abrem o arquivo. Para ler no formato de nota, converta em DANFE (PDF)."),
+            ("Como ler o XML da NF-e sem entender de código?", "Converta o arquivo em PDF para ver o DANFE, ou em planilha para ver os itens em linhas e colunas."),
+            ("Como abrir o XML da nota no celular?", "Converta o arquivo em PDF pelo navegador do celular e abra o DANFE gerado."),
             ("Editar o XML invalida a nota?", "Sim. Alterações quebram a assinatura digital do documento."),
         ],
     },
