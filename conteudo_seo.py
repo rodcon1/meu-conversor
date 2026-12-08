@@ -407,6 +407,38 @@ ARTIGOS = {
             ("Editar o XML invalida a nota?", "Sim. Alterações quebram a assinatura digital do documento."),
         ],
     },
+    "abrir-xml-nota-fiscal-no-celular": {
+        "titulo": "Como abrir XML de nota fiscal no celular (ver a NF-e em PDF) | Meu Conversor",
+        "descricao": "Recebeu o XML da nota fiscal no celular e ele não abre? Veja como transformar o XML em PDF (DANFE) pelo navegador, sem instalar aplicativos.",
+        "h1": "Como abrir o XML de uma nota fiscal no celular",
+        "resumo": "O XML costuma não abrir bem no celular. Veja como ler a nota convertendo o arquivo em PDF, direto pelo navegador.",
+        "ferramenta": "xml-pdf",
+        "secoes": [
+            ("Por que o XML não abre direito no celular", [
+                "O XML é o arquivo fiscal da nota, feito para sistemas, e não para leitura. Muitos celulares não têm um aplicativo padrão para ele, então o arquivo pode aparecer como texto cheio de códigos, pedir para escolher um aplicativo ou simplesmente não abrir.",
+            ]),
+            ("Como ver a nota no celular em 4 passos", [
+                ["Salve o arquivo XML no aparelho. Se ele chegou por WhatsApp ou e-mail, use a opção de baixar ou salvar o anexo, para que ele fique na pasta de downloads ou de arquivos.", "Abra o navegador do celular e acesse a ferramenta XML para PDF do Meu Conversor.", "Toque na área de envio, escolha o arquivo XML salvo e toque em Converter para PDF.", "Abra o PDF baixado: ele é o DANFE, com o layout de nota fiscal, pronto para ler, imprimir ou encaminhar."],
+            ]),
+            ("Se for cupom fiscal (NFC-e)", [
+                "O XML de uma compra no varejo costuma ser de NFC-e. Nesse caso, use a ferramenta de Cupom Fiscal do Meu Conversor, que gera o cupom em PDF no formato de bobina.",
+            ]),
+            ("Se você tiver vários XMLs", [
+                "Para conferir itens e valores de várias notas, use a ferramenta XML para Excel: você envia os arquivos de uma vez e baixa uma única planilha. No celular, ela precisa ser aberta em um aplicativo de planilhas.",
+            ]),
+            ("Se o arquivo não for aceito", [
+                ["Confira se o nome termina em .xml. Às vezes as notas chegam dentro de um arquivo compactado (.zip), que precisa ser extraído antes.", "Se o arquivo foi aberto dentro do aplicativo de mensagens, baixe-o antes de enviá-lo ao site.", "Se a ferramenta indicar erro, confirme se o XML é de NF-e (modelo 55) ou de NFC-e, porque cada uma tem sua ferramenta."],
+            ]),
+            ("Cuidados", [
+                "Não edite nem renomeie o XML original, e guarde-o sempre: ele é o documento fiscal, enquanto o PDF serve para leitura. Desconfie de anexos de remetentes desconhecidos e confira a chave de acesso da nota no portal da SEFAZ.",
+            ]),
+        ],
+        "faq": [
+            ("Preciso instalar algum aplicativo para abrir XML no celular?", "Não. Basta converter o arquivo em PDF pelo navegador do celular."),
+            ("O PDF gerado substitui o XML?", "Não. O XML é o documento fiscal. O PDF é uma representação para leitura e impressão."),
+            ("Funciona em Android e iPhone?", "A ferramenta roda no navegador, então deve funcionar em qualquer celular com navegador atual. A forma de salvar o arquivo varia conforme o aparelho."),
+        ],
+    },
     "converter-varios-xml-nfe-excel": {
         "titulo": "Como converter vários XMLs de NF-e em uma planilha Excel | Meu Conversor",
         "descricao": "Passo a passo para juntar o XML de várias notas fiscais em uma única planilha Excel, com uma linha por item.",
