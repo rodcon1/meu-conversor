@@ -844,57 +844,13 @@ def word_para_pdf():
     if not file.filename.lower().endswith('.docx'):
         return _erro('Formato inválido. Envie um arquivo .docx.', 400)
 
-    pdf_doc = None
     try:
-        # Importação local para não pesar a inicialização global do app
-        import docx
+        # Importação local para não pesar a inicialização global do app.
+        # A conversão lê parágrafos, tabelas, imagens, listas, cabeçalho e rodapé.
+        from word_pdf import docx_para_pdf
 
-        # python-docx lê direto da memória: não precisa de arquivo temporário
-        doc_docx = docx.Document(io.BytesIO(file.read()))
-
-        pdf_doc = pymupdf.open()
-        page = pdf_doc.new_page()
-
-        margin_x, margin_top, margin_bottom = 50, 50, 50
-        fontsize = 11
-        line_h = fontsize * 1.4
-        max_width = page.rect.width - (2 * margin_x)
-        limite_y = page.rect.height - margin_bottom
-        cursor_y = margin_top
-
-        def quebrar_linhas(texto):
-            """Quebra o parágrafo em linhas que cabem na largura da página."""
-            linhas, atual = [], ""
-            for palavra in texto.split():
-                teste = f"{atual} {palavra}".strip()
-                if pymupdf.get_text_length(teste, fontname="helv", fontsize=fontsize) <= max_width:
-                    atual = teste
-                else:
-                    if atual:
-                        linhas.append(atual)
-                    atual = palavra
-            if atual:
-                linhas.append(atual)
-            return linhas
-
-        for para in doc_docx.paragraphs:
-            texto = para.text
-            if texto.strip() == "":
-                cursor_y += line_h
-                continue
-
-            for linha in quebrar_linhas(texto):
-                # Nova página quando a próxima linha não cabe mais
-                if cursor_y + line_h > limite_y:
-                    page = pdf_doc.new_page()
-                    cursor_y = margin_top
-                page.insert_text((margin_x, cursor_y + fontsize), linha,
-                                 fontsize=fontsize, fontname="helv", color=(0, 0, 0))
-                cursor_y += line_h
-            cursor_y += line_h * 0.4  # espaço entre parágrafos
-
-        memory_pdf = io.BytesIO()
-        pdf_doc.save(memory_pdf, deflate=True, garbage=4, clean=True)
+        pdf_bytes = docx_para_pdf(file.read())
+        memory_pdf = io.BytesIO(pdf_bytes)
         memory_pdf.seek(0)
 
         nome_saida = f"{_nome_base(file.filename)}.pdf"
@@ -902,10 +858,9 @@ def word_para_pdf():
 
     except Exception as e:
         log.exception("Erro ao converter Word para PDF")
+        if e.__class__.__name__ in ('BadZipFile', 'PackageNotFoundError', 'KeyError'):
+            return _erro('O arquivo não parece ser um .docx válido. Abra-o no Word e salve novamente como .docx.', 400)
         return _erro(f'Erro ao processar o arquivo Word: {e}', 500)
-    finally:
-        if pdf_doc is not None:
-            pdf_doc.close()
 
 # ---------------------------------------------------------
 # 12. ORGANIZAR PDF (mover e remover páginas)
